@@ -17,7 +17,7 @@ section{padding:54px 0}.section-title{text-align:center;margin-bottom:30px}.sect
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-box{background:white;border:1px solid #e3eaf2;border-radius:16px;padding:24px}.contact-box h3{margin-top:0;color:var(--navy)}.contact-line{padding:9px 0;border-bottom:1px solid #edf1f5}.contact-line:last-child{border:0}
 .notice-list{display:grid;gap:14px}.notice-item{background:#fff;border:1px solid #e3eaf2;border-radius:14px;padding:18px}.notice-item h3{margin:0 0 6px;color:var(--navy)}.notice-item p{margin:5px 0;color:#52657a;white-space:pre-wrap}.notice-meta{font-size:.85rem;color:var(--muted)}.notice-link{display:inline-block;margin-top:10px;color:#1769aa;font-weight:750;text-decoration:underline}
 .admin-panel{background:#fff;border:1px solid #dce6f0;border-radius:16px;padding:22px;max-width:760px;margin:24px auto}.admin-panel input,.admin-panel textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:6px 0 12px}.admin-panel label{font-weight:700}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.btn-blue{background:#1769aa;color:#fff}.btn-grey{background:#e8eef5;color:#17324e}.btn-red{background:#b42318;color:#fff}.hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#eef5fb;color:#12365b;margin:10px 0}
-<footer><div class="wrap"><strong>माँ शारदा कम्प्यूटर्स एवं परिवहन सुविधा केन्द्र</strong><br>तहसील ऑफिस के सामने, मेन रोड सरायपाली<br>मो. 74411-54744<br><small>© 2026 माँ शारदा कम्प्यूटर्स। सर्वाधिकार सुरक्षित।</small><br><a class="admin-footer" href="#adminSection" id="adminLink">Admin Login</a></div></footer>
+footer{background:#0d2946;color:#d8e5f2;padding:24px 0;text-align:center}footer strong{color:white}.admin-footer{display:inline-block;margin-top:10px;color:#ffda91;text-decoration:underline;font-size:.9rem}
 .wa{position:fixed;right:18px;bottom:18px;background:#168b52;color:white;padding:13px 17px;border-radius:999px;font-weight:800;box-shadow:0 5px 18px #0003}
 @media(max-width:760px){.head{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:48px 0}.hero-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.hero-card{max-width:100%}.brand strong{font-size:.98rem}}
@@ -26,7 +26,7 @@ section{padding:54px 0}.section-title{text-align:center;margin-bottom:30px}.sect
 <body>
 <header><div class="wrap head">
 <a class="brand" href="#home" aria-label="होम"><span class="logo">माँ</span><span><strong>माँ शारदा कम्प्यूटर्स</strong><small>एवं परिवहन सुविधा केन्द्र, सरायपाली</small></span></a>
-<nav aria-label="मुख्य मेन्यू"><a href="#home">होम</a><a href="#services">हमारी सेवाएँ</a><a href="#notices">सूचनाएँ</a><a href="#about">हमारे बारे में</a><a href="#contact">संपर्क</a></nav>
+<nav aria-label="मुख्य मेन्यू"><a href="#home">होम</a><a href="#services">हमारी सेवाएँ</a><a href="#notices">सूचनाएँ</a><a href="#about">हमारे बारे में</a><a href="#contact">संपर्क</a><a href="#adminSection" id="adminNavLink">Admin Login</a></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div>
@@ -82,7 +82,9 @@ let currentUser = null;
 let cachedNotices = [];
 let stopNotices = null;
 
-$("adminLink").addEventListener("click", () => adminSection.classList.remove("hidden"));
+function openAdmin(event) { if (event) event.preventDefault(); adminSection.classList.remove("hidden"); adminSection.scrollIntoView({behavior:"smooth", block:"start"}); }
+$("adminLink").addEventListener("click", openAdmin);
+$("adminNavLink").addEventListener("click", openAdmin);
 function safeUrl(raw) {
   if (!raw) return "";
   try { const u = new URL(raw); return ["https:","http:"].includes(u.protocol) ? u.href : ""; }
